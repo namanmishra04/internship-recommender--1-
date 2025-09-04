@@ -1,3 +1,4 @@
+// schema.prisma
 generator client {
   provider = "prisma-client-js"
 }
@@ -9,22 +10,32 @@ datasource db {
 
 model User {
   id        Int      @id @default(autoincrement())
+  name      String
   email     String   @unique
-  password  String
+  password  String   // Remember to hash this in production
   education String
-  skills    String   // Comma-separated or JSON string of skills
+  skills    String   // Comma-separated skills
   location  String
   sector    String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("users") // Optional: maps to "users" table instead of "User"
 }
 
 model Internship {
   id           Int      @id @default(autoincrement())
   title        String
-  description  String
-  requirements String
+  description  String   @db.Text // For longer descriptions
+  requirements String[] // For longer requirements (comma-separated)
   location     String
   sector       String
   createdAt    DateTime @default(now())
+
+  @@map("internships") // Optional: maps to "internships" table
 }
+
+// Optional: Add indexes for better query performance
+// @@index([sector])
+// @@index([location])
+// @@index([createdAt])

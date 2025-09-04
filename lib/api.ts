@@ -23,8 +23,13 @@ export type CreateInternshipInput = {
 
 // Internships
 export function useInternships() {
-  const { data, error, isLoading } = useSWR<{ data: Internship[] }>("/api/internships", fetcher)
-  return { internships: data?.data || [], error, isLoading }
+  const { data, error, isLoading, mutate } = useSWR<{ data: Internship[] }>("/api/internships", fetcher)
+  return {
+    internships: data?.data || [],
+    error,
+    isLoading,
+    mutate, // ✅ Add this line
+  }
 }
 
 export async function createInternship(payload: CreateInternshipInput) {
