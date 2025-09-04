@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { db } from "../_store"
 
 export async function GET() {
-  const items = db.listInternships()
+  const items = await db.listInternships()
   const bySector: Record<string, number> = {}
   const byLocation: Record<string, number> = {}
   for (const i of items) {
