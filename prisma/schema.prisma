@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  education String
+  skills    String   // Comma-separated or JSON string of skills
+  location  String
+  sector    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Internship {
+  id           Int      @id @default(autoincrement())
+  title        String
+  description  String
+  requirements String
+  location     String
+  sector       String
+  createdAt    DateTime @default(now())
+}
